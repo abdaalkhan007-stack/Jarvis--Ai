@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020817;color:#48caff;
+ font-family:Arial;text-align:center;
+ min-height:100vh;display:flex;
+ flex-direction:column;align-items:center;
+ justify-content:center;overflow:hidden;
+}
+h1{letter-spacing:8px;text-shadow:0 0 20px #00aaff}
+.orb{
+ width:210px;height:210px;border-radius:50%;
+ border:3px solid #16baff;
+ box-shadow:0 0 25px #008cff, inset 0 0 35px #008cff;
+ display:grid;place-items:center;
+ margin:35px auto;animation:pulse 2s infinite;
+}
+.core{
+ width:95px;height:95px;border-radius:50%;
+ background:#37caff;box-shadow:0 0 45px #00aaff;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.07);box-shadow:0 0 55px #00aaff}
+}
+button{
+ background:#073b66;color:white;border:1px solid #27bfff;
+ border-radius:30px;padding:15px 30px;
+ font-size:17px;margin:8px;
+}
+#reply{padding:20px;color:#b9eaff}
+small{color:#468eb9;letter-spacing:3px}
+</style>
+</head>
+<body>
+<small>PERSONAL ARTIFICIAL INTELLIGENCE</small>
+<h1>J.A.R.V.I.S.</h1>
+<div class="orb"><div class="core"></div></div>
+<h3>YOUR AI ASSISTANT</h3>
+<button onclick="speak()">TALK TO JARVIS</button>
+<div id="reply">JARVIS SYSTEM ONLINE</div>
+<script>
+function speak(){
+ let msg="Assalam o alaikum Sir. JARVIS is ready.";
+ let speech=new SpeechSynthesisUtterance(msg);
+ speech.lang="ur-PK";
+ speechSynthesis.speak(speech);
+ document.getElementById("reply").innerText=msg;
+}
+</script>
+</body>
+</html>

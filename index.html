@@ -4,337 +4,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS AI Trading</title>
+<title>JARVIS AI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#050d19;color:#eaf6ff;
- font-family:Arial,sans-serif;padding:18px;
-}
-.container{max-width:850px;margin:auto}
-header{text-align:center;padding:20px 0}
-h1{color:#35baff;letter-spacing:5px;font-size:30px}
-.sub{color:#82a9c9}
-.panel{
- background:#0c1b2c;border:1px solid #16456a;
- border-radius:15px;padding:17px;margin:14px 0;
-}
-h2{font-size:17px;color:#46bdff}
-input{
- width:100%;padding:14px;background:#071321;
- border:1px solid #2875a2;color:white;
- border-radius:9px;font-size:16px;
-}
-button{
- background:#087dbb;color:white;border:0;
- padding:13px;border-radius:9px;
- font-weight:bold;cursor:pointer;
-}
-.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-button.secondary{background:#203b55}
-button:disabled{opacity:.5}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#10263c;padding:14px;border-radius:10px}
-.value{font-size:21px;color:#46bdff;margin-top:8px}
-.coin{
- background:#10263c;padding:14px;border-radius:10px;
- margin:10px 0;border-left:3px solid #299de0;
-}
-.coin h3{margin:0 0 8px;color:#55c7ff}
-.muted{color:#91a9bf;font-size:13px}
-.signal{font-weight:bold;margin:8px 0}
-.good{color:#42dc9b}
-.bad{color:#ff7777}
-.wait{color:#ffcf67}
-#status{color:#62caff;margin-top:10px}
-footer{text-align:center;color:#66839c;font-size:12px;padding:20px}
+body{margin:0;background:#050b18;color:#dff8ff;font-family:Arial,sans-serif;text-align:center;padding:20px}
+h1{color:#36d9ff;text-shadow:0 0 15px #00bfff}
+.panel{max-width:650px;margin:18px auto;padding:20px;border:1px solid #087fa8;border-radius:16px;background:#09182a;box-shadow:0 0 20px #00364b}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #168bb0;background:#06101d;color:white;font-size:16px}
+button{padding:13px 18px;margin:7px;border:1px solid #28cfff;border-radius:10px;background:#06283c;color:#70e5ff;font-weight:bold;font-size:15px}
+button:active{background:#07506a}
+#status{color:#7deaff;margin:15px}
+.coin{padding:13px;margin:10px 0;background:#071321;border:1px solid #12516a;border-radius:10px;text-align:left}
+.good{color:#54ffb0}.bad{color:#ff9b9b}.neutral{color:#ffe28a}
+.small{color:#8daab8;font-size:13px}
 </style>
 </head>
 <body>
-<div class="container">
-
-<header>
- <h1>J.A.R.V.I.S</h1>
- <div class="sub">PERSONAL CRYPTO INTELLIGENCE</div>
- <p class="muted">SPOT MARKET SCANNER • EDUCATIONAL MODE</p>
-</header>
+<h1>J.A.R.V.I.S</h1>
+<p>PERSONAL AI MARKET SCANNER</p>
 
 <div class="panel">
- <h2>YOUR SELECTED COINS</h2>
- <p class="muted">Enter Binance Spot symbols, separated by commas.</p>
- <input id="coins" value="BTCUSDT, ETHUSDT, SOLUSDT">
- <div class="buttons">
-  <button id="scanBtn" onclick="scan()">SCAN MARKET</button>
-  <button class="secondary" onclick="stopAuto()">STOP AUTO SCAN</button>
- </div>
- <p id="status">Waiting for your command, Sir.</p>
+<h3>MY SELECTED COINS</h3>
+<input id="coins" value="BTCUSDT, ETHUSDT, SOLUSDT">
+<p class="small">Coins comma se separate karo. Example: BTCUSDT, ETHUSDT</p>
+<button onclick="scan()">SCAN MARKET</button>
+<button onclick="startListening()">🎙️ START LISTENING</button>
+<button onclick="stopListening()">STOP LISTENING</button>
+<div id="status">JARVIS is ready.</div>
 </div>
 
 <div class="panel">
- <h2>MARKET OVERVIEW</h2>
- <div class="stats">
-  <div class="stat">
-   <div class="muted">COINS SCANNED</div>
-   <div class="value" id="total">0</div>
-  </div>
-  <div class="stat">
-   <div class="muted">BEST SETUP</div>
-   <div class="value" id="best">--</div>
-  </div>
- </div>
+<h3>OPPORTUNITY RANKING</h3>
+<div id="results">Waiting for your command...</div>
 </div>
 
 <div class="panel">
- <h2>JARVIS OPPORTUNITY RANKING</h2>
- <div id="results" class="muted">
-  No market data yet. Press SCAN MARKET.
- </div>
-</div>
-
-<div class="panel">
- <h2>FEMALE URDU VOICE ASSISTANT</h2>
- <p class="muted">Voice availability depends on voices installed on your iPhone.</p>
- <div class="buttons">
-  <button onclick="speak('Assalam o alaikum Sir. Main JARVIS hoon. Aap ke market analysis ke liye tayyar hoon.')">
-   TEST VOICE
-  </button>
-  <button class="secondary" onclick="stopVoice()">STOP VOICE</button>
- </div>
-</div>
-
-<div class="panel">
- <h2>ASK JARVIS</h2>
- <input id="question" placeholder="Example: BTC scan karo">
- <div class="buttons">
-  <button onclick="askJarvis()">ASK JARVIS</button>
- </div>
- <p id="answer" class="muted"></p>
-</div>
-
-<footer>
- JARVIS AI • Educational Market Analysis<br>
- Not financial advice. No real-money trading.
-</footer>
+<h3>VOICE COMMANDS</h3>
+<p>"Jarvis, market scan karo"</p>
+<p>"Jarvis, results sunao"</p>
+<p>"Jarvis, stop listening"</p>
 </div>
 
 <script>
-let autoTimer=null;
-let latestResults=[];
-let busy=false;
+let recognition=null;
+let listening=false;
+let lastResults=[];
 
 function speak(message){
- if(!window.speechSynthesis){
-  alert("Voice is not supported in this browser.");
-  return;
- }
- speechSynthesis.cancel();
- const msg=new SpeechSynthesisUtterance(message);
- msg.lang="ur-PK";
- msg.rate=0.88;
- msg.pitch=1.05;
-
- const voices=speechSynthesis.getVoices();
- const urdu=voices.find(v=>v.lang.toLowerCase().startsWith("ur"));
- const hindi=voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
-
- if(urdu) msg.voice=urdu;
- else if(hindi) msg.voice=hindi;
-
- speechSynthesis.speak(msg);
+  if(!("speechSynthesis" in window)){
+    document.getElementById("status").textContent="Voice output is not supported.";
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.lang="ur-PK";
+  utterance.rate=0.9;
+  const voices=speechSynthesis.getVoices();
+  const urdu=voices.find(v=>v.lang.toLowerCase().startsWith("ur"));
+  const hindi=voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
+  if(urdu) utterance.voice=urdu;
+  else if(hindi) utterance.voice=hindi;
+  speechSynthesis.speak(utterance);
 }
 
-function stopVoice(){
- if(window.speechSynthesis) speechSynthesis.cancel();
+function startListening(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    document.getElementById("status").textContent=
+      "Voice recognition is not supported in this browser. Try a supported browser.";
+    speak("Maazrat, is browser mein voice command available nahi hai.");
+    return;
+  }
+  if(listening)return;
+  recognition=new SpeechRecognition();
+  recognition.lang="ur-PK";
+  recognition.continuous=true;
+  recognition.interimResults=false;
+
+  recognition.onstart=()=>{
+    listening=true;
+    document.getElementById("status").textContent="🎙️ JARVIS is listening...";
+    speak("Ji, main sun raha hoon.");
+  };
+
+  recognition.onresult=(event)=>{
+    const text=event.results[event.results.length-1][0].transcript.toLowerCase();
+    document.getElementById("status").textContent="You said: "+text;
+
+    if(text.includes("scan")||text.includes("اسکین")||text.includes("market")){
+      speak("Market scan shuru kar raha hoon.");
+      scan();
+    }else if(text.includes("result")||text.includes("نتائج")){
+      readResults();
+    }else if(text.includes("stop")||text.includes("بند")){
+      stopListening();
+    }else{
+      speak("Command samajh nahi aayi. Market scan keh kar dekhein.");
+    }
+  };
+
+  recognition.onerror=(event)=>{
+    document.getElementById("status").textContent="Mic error: "+event.error;
+  };
+
+  recognition.onend=()=>{
+    listening=false;
+    document.getElementById("status").textContent="Listening stopped. Press START LISTENING to restart.";
+  };
+
+  try{recognition.start();}
+  catch(e){document.getElementById("status").textContent="Please try again.";}
 }
 
-function ema(values,period){
- if(values.length<period)return null;
- let k=2/(period+1);
- let result=values.slice(0,period)
-  .reduce((a,b)=>a+b,0)/period;
- for(let i=period;i<values.length;i++){
-  result=values[i]*k+result*(1-k);
- }
- return result;
+function stopListening(){
+  if(recognition){
+    recognition.stop();
+    listening=false;
+  }
+  document.getElementById("status").textContent="Listening stopped.";
+  speak("Listening band kar di hai.");
 }
 
-function rsi(values){
- if(values.length<15)return null;
- let gains=0,losses=0;
- for(let i=values.length-14;i<values.length;i++){
-  let change=values[i]-values[i-1];
-  if(change>0)gains+=change;
-  else losses-=change;
- }
- if(losses===0)return 100;
- return 100-(100/(1+gains/14/(losses/14)));
-}
-
-async function analyze(symbol){
- const url="https://api.binance.com/api/v3/klines?symbol="
- +encodeURIComponent(symbol)+"&interval=1h&limit=60";
-
- const response=await fetch(url);
- if(!response.ok)throw new Error("Invalid symbol or unavailable market");
-
- const data=await response.json();
- const closes=data.map(x=>Number(x[4]));
- const last=closes[closes.length-1];
-
- const fast=ema(closes,9);
- const slow=ema(closes,21);
- const strength=rsi(closes);
-
- let score=0;
- if(fast>slow)score+=2;
- else score-=2;
-
- if(last>fast)score+=1;
- else score-=1;
-
- if(strength!==null){
-  if(strength>=50&&strength<70)score+=1;
-  if(strength<30)score+=1;
-  if(strength>70)score-=1;
- }
-
- let signal="WAIT";
- if(score>=3)signal="BULLISH SETUP";
- if(score<=-3)signal="BEARISH SETUP";
-
- return {
-  symbol,last,fast,slow,strength,score,signal
- };
-}
-
-function formatPrice(value){
- return Number(value).toLocaleString("en-US",{
-  maximumFractionDigits:8
- });
+async function getMarket(symbol){
+  const url="https://api.binance.com/api/v3/klines?symbol="+
+    encodeURIComponent(symbol)+"&interval=1h&limit=60";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Market data unavailable");
+  const candles=await response.json();
+  const closes=candles.map(c=>Number(c[4]));
+  const ema=(values,period)=>{
+    const k=2/(period+1);
+    let result=values[0];
+    for(let i=1;i<values.length;i++)result=values[i]*k+result*(1-k);
+    return result;
+  };
+  let gains=0,losses=0;
+  for(let i=closes.length-14;i<closes.length;i++){
+    const change=closes[i]-closes[i-1];
+    if(change>0)gains+=change;
+    else losses-=change;
+  }
+  const avgGain=gains/14;
+  const avgLoss=losses/14;
+  const rsi=avgLoss===0?100:100-(100/(1+avgGain/avgLoss));
+  const ema9=ema(closes.slice(-30),9);
+  const ema21=ema(closes.slice(-50),21);
+  const price=closes[closes.length-1];
+  let score=0;
+  if(ema9>ema21)score++;
+  else score--;
+  if(price>ema9)score++;
+  else score--;
+  if(rsi>=50&&rsi<70)score++;
+  else if(rsi<40)score--;
+  let signal="NEUTRAL";
+  if(score>=2)signal="BULLISH TREND";
+  if(score<=-2)signal="BEARISH TREND";
+  return {symbol,price,rsi,ema9,ema21,score,signal};
 }
 
 async function scan(){
- if(busy)return;
- busy=true;
- const button=document.getElementById("scanBtn");
- button.disabled=true;
-
- const symbols=[...new Set(
-  document.getElementById("coins").value
-  .toUpperCase().split(",")
-  .map(s=>s.trim())
-  .filter(s=>/^[A-Z0-9]{5,20}$/.test(s))
- )];
-
- if(!symbols.length){
-  document.getElementById("status").textContent=
-   "Please enter valid coin symbols.";
-  busy=false;button.disabled=false;return;
- }
-
- document.getElementById("status").textContent=
-  "Scanning selected markets...";
-
- const results=[];
- for(const symbol of symbols){
-  try{
-   results.push(await analyze(symbol));
-  }catch(error){
-   results.push({symbol,error:true});
+  const symbols=[...new Set(document.getElementById("coins").value
+    .toUpperCase().split(",").map(s=>s.trim())
+    .filter(s=>/^[A-Z0-9]{5,15}$/.test(s)))];
+  if(!symbols.length){
+    document.getElementById("status").textContent="Please enter valid coin symbols.";
+    return;
   }
- }
+  document.getElementById("status").textContent="Scanning selected markets...";
+  document.getElementById("results").textContent="Please wait...";
+  const results=[];
+  for(const symbol of symbols){
+    try{results.push(await getMarket(symbol));}
+    catch(e){results.push({symbol,error:true});}
+  }
+  lastResults=results.filter(r=>!r.error).sort((a,b)=>b.score-a.score);
+  showResults(results);
+  document.getElementById("status").textContent=
+    "Scan completed. "+lastResults.length+" markets analyzed.";
+  speak("Market scan complete. "+lastResults.length+" markets analyze kiye gaye hain.");
+}
 
- latestResults=results.filter(x=>!x.error)
-  .sort((a,b)=>b.score-a.score);
-
- document.getElementById("total").textContent=
-  latestResults.length;
-
- document.getElementById("best").textContent=
-  latestResults.length?latestResults[0].symbol:"--";
-
- const output=document.getElementById("results");
- output.innerHTML="";
-
- if(!latestResults.length){
-  output.textContent="No valid market data available.";
- }else{
-  latestResults.forEach((item,index)=>{
-   const color=item.signal==="BULLISH SETUP"?"good":
-    item.signal==="BEARISH SETUP"?"bad":"wait";
-
-   const div=document.createElement("div");
-   div.className="coin";
-
-   const heading=document.createElement("h3");
-   heading.textContent=(index+1)+". "+item.symbol;
-
-   const price=document.createElement("p");
-   price.textContent="Price: "+formatPrice(item.last);
-
-   const signal=document.createElement("p");
-   signal.className="signal "+color;
-   signal.textContent=item.signal;
-
-   const details=document.createElement("p");
-   details.className="muted";
-   details.textContent=
-    "RSI: "+(item.strength===null?"N/A":item.strength.toFixed(1))+
-    " | EMA 9: "+formatPrice(item.fast)+
-    " | EMA 21: "+formatPrice(item.slow);
-
-   div.append(heading,price,signal,details);
-   output.appendChild(div);
+function showResults(results){
+  const area=document.getElementById("results");
+  area.innerHTML="";
+  results.filter(r=>!r.error).sort((a,b)=>b.score-a.score).forEach((r,i)=>{
+    const div=document.createElement("div");
+    div.className="coin";
+    const cls=r.signal==="BULLISH TREND"?"good":
+      r.signal==="BEARISH TREND"?"bad":"neutral";
+    div.innerHTML="<b>#"+(i+1)+" "+r.symbol+"</b><br>"+
+      "Price: "+r.price.toFixed(4)+"<br>"+
+      "Trend: <span class='"+cls+"'>"+r.signal+"</span><br>"+
+      "RSI: "+r.rsi.toFixed(1)+" | EMA 9: "+r.ema9.toFixed(4)+
+      " | EMA 21: "+r.ema21.toFixed(4);
+    area.appendChild(div);
   });
- }
-
- const failed=results.filter(x=>x.error).length;
- document.getElementById("status").textContent=
-  "Scan completed. "+latestResults.length+
-  " markets analyzed. "+failed+" unavailable.";
-
- busy=false;
- button.disabled=false;
+  results.filter(r=>r.error).forEach(r=>{
+    const div=document.createElement("div");
+    div.className="coin";
+    div.textContent=r.symbol+": Data unavailable.";
+    area.appendChild(div);
+  });
 }
 
-function startAuto(){
- stopAuto();
- scan();
- autoTimer=setInterval(scan,60000);
- document.getElementById("status").textContent=
-  "Automatic scanning enabled: every 60 seconds.";
+function readResults(){
+  if(!lastResults.length){
+    speak("Abhi koi scan result nahi hai. Pehle market scan karein.");
+    return;
+  }
+  let message="Opportunity ranking. ";
+  lastResults.forEach((r,i)=>{
+    message+="Number "+(i+1)+", "+r.symbol+", "+r.signal+
+      ", RSI "+r.rsi.toFixed(0)+". ";
+  });
+  speak(message);
 }
-
-function stopAuto(){
- if(autoTimer)clearInterval(autoTimer);
- autoTimer=null;
- document.getElementById("status").textContent=
-  "Automatic scanning stopped.";
-}
-
-function askJarvis(){
- const q=document.getElementById("question")
-  .value.trim().toUpperCase();
-
- const match=latestResults.find(x=>q.includes(x.symbol));
-
- let response;
- if(!latestResults.length){
-  response="Sir, pehle market scan karna zaroori hai.";
- }else if(match){
-  response="Sir, "+match.symbol+" ka educational analysis: "+
-   match.signal+". RSI "+match.strength.toFixed(1)+
-   ". Yeh guaranteed trading signal nahi hai.";
- }else{
-  response="Sir, selected coins mein sabse strong setup "+
-   latestResults[0].symbol+" ka hai. "+
-   latestResults[0].signal+".";
- }
-
- document.getElementById("answer").textContent=response;
- speak(response);
-}
-
 </script>
 </body>
 </html>
+

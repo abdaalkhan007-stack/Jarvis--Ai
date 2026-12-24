@@ -220,7 +220,40 @@ function readResults(){
   });
   speak(message);
 }
-</script>
+function freeVoiceCommand(){
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "Speak your command...";
+  input.style.cssText = "width:100%;padding:14px;margin:10px 0;border-radius:10px;font-size:16px;";
+
+  const button = document.createElement("button");
+  button.textContent = "🎙️ SPEAK COMMAND";
+
+  button.onclick = () => {
+    input.focus();
+  };
+
+  const run = document.createElement("button");
+  run.textContent = "RUN COMMAND";
+
+  run.onclick = () => {
+    const command = input.value.toLowerCase();
+
+    if(command.includes("scan") || command.includes("market")){
+      scan();
+    } else if(command.includes("result")){
+      readResults();
+    } else {
+      speak("Command samajh nahi aayi.");
+    }
+  };
+
+  document.body.insertBefore(input, document.querySelector("script"));
+  document.body.insertBefore(button, document.querySelector("script"));
+  document.body.insertBefore(run, document.querySelector("script"));
+}
+
+freeVoiceCommand();</script>
 </body>
 </html>
 

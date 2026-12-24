@@ -248,9 +248,7 @@ function freeVoiceCommand(){
     }
   };
 
-  document.body.insertBefore(input, document.querySelector("script"));
-  document.body.insertBefore(button, document.querySelector("script"));
-  document.body.insertBefore(run, document.querySelector("script"));
+  document.body.append(input, button, run);
 }
 
 freeVoiceCommand();</script>

@@ -252,6 +252,68 @@ function freeVoiceCommand(){
 }
 
 freeVoiceCommand();</script>
+<div id="jarvis-visual">
+  <div class="jarvis-ring">
+    <div class="jarvis-core">J</div>
+  </div>
+  <h2>J.A.R.V.I.S</h2>
+  <p>PERSONAL AI ASSISTANT</p>
+  <div class="jarvis-status">SYSTEM ONLINE</div>
+</div>
+
+<style>
+#jarvis-visual {
+  text-align:center;
+  color:#00cfff;
+  padding:35px 10px;
+  background:#020b18;
+  border-radius:20px;
+  margin:20px 0;
+  font-family:Arial,sans-serif;
+}
+.jarvis-ring {
+  width:180px;
+  height:180px;
+  border:3px solid #00cfff;
+  border-radius:50%;
+  margin:15px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 20px #00cfff, inset 0 0 20px #00cfff;
+  animation:jarvisPulse 2s infinite;
+}
+.jarvis-core {
+  width:110px;
+  height:110px;
+  border:2px solid #65eaff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:55px;
+  text-shadow:0 0 15px #00cfff;
+}
+#jarvis-visual h2 {
+  letter-spacing:7px;
+  text-shadow:0 0 12px #00cfff;
+}
+#jarvis-visual p {
+  letter-spacing:3px;
+  font-size:11px;
+}
+.jarvis-status {
+  margin-top:18px;
+  color:#65ffbd;
+  font-size:12px;
+}
+@keyframes jarvisPulse {
+  50% {
+    transform:scale(1.06);
+    box-shadow:0 0 35px #00cfff;
+  }
+}
+</style>
 </body>
 </html>
 

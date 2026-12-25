@@ -22,7 +22,11 @@ button:active{background:#07506a}
 <body>
 <h1>J.A.R.V.I.S</h1>
 <p>PERSONAL AI MARKET SCANNER</p>
-
+<div class="jarvis-pulse">
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-core">J</div>
+</div>
 <div class="panel">
 <h3>MY SELECTED COINS</h3>
 <input id="coins" value="BTCUSDT, ETHUSDT, SOLUSDT">
@@ -335,6 +339,47 @@ freeVoiceCommand();</script>
   }
 }
 </style>
+.jarvis-pulse {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #00cfff;
+  border-radius: 50%;
+  animation: jarvisPulse 2s infinite;
+  box-shadow: 0 0 20px #00cfff;
+}
+
+.pulse-ring:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.pulse-core {
+  width: 65px;
+  height: 65px;
+  border: 2px solid #00cfff;
+  border-radius: 50%;
+  color: #00cfff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 0 25px #00cfff;
+}
+
+@keyframes jarvisPulse {
+  0% { transform: scale(.5); opacity: 1; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
 </body>
 </html>
 

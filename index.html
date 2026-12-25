@@ -81,6 +81,9 @@ function speak(message){
 }
 
 function startListening(){
+  <button onclick="speak('Assalam o alaikum. Main Jarvis hoon.')">
+  🔊 TEST JARVIS VOICE
+</button>
   const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SpeechRecognition){
     document.getElementById("status").textContent=

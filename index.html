@@ -56,18 +56,27 @@ let lastResults=[];
 
 function speak(message){
   if(!("speechSynthesis" in window)){
-    document.getElementById("status").textContent="Voice output is not supported.";
+    document.getElementById("status").textContent="Voice output unavailable.";
     return;
   }
+
   speechSynthesis.cancel();
+
   const utterance=new SpeechSynthesisUtterance(message);
   utterance.lang="ur-PK";
-  utterance.rate=0.9;
+  utterance.rate=0.88;
+  utterance.pitch=0.85;
+  utterance.volume=1;
+
   const voices=speechSynthesis.getVoices();
-  const urdu=voices.find(v=>v.lang.toLowerCase().startsWith("ur"));
-  const hindi=voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
-  if(urdu) utterance.voice=urdu;
-  else if(hindi) utterance.voice=hindi;
+
+  const voice=
+    voices.find(v=>v.lang.toLowerCase()==="ur-pk") ||
+    voices.find(v=>v.lang.toLowerCase().startsWith("ur")) ||
+    voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
+
+  if(voice) utterance.voice=voice;
+
   speechSynthesis.speak(utterance);
 }
 

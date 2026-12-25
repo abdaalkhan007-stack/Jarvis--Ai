@@ -34,6 +34,9 @@ button:active{background:#07506a}
 <button onclick="scan()">SCAN MARKET</button>
 <button onclick="startListening()">🎙️ START LISTENING</button>
 <button onclick="startListening()">🎙️ START LISTENING</button>
+<button onclick="speak('Assalam o alaikum. Main Jarvis hoon.')">
+🔊 TEST JARVIS VOICE
+</button>
 <button onclick="stopListening()">STOP LISTENING</button>
 <div id="status">JARVIS is ready.</div>
 </div>
@@ -82,9 +85,7 @@ function speak(message){
 }
 
 function startListening(){
-  <button onclick="speak('Assalam o alaikum. Main Jarvis hoon.')">
-  🔊 TEST JARVIS VOICE
-</button>
+
   const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SpeechRecognition){
     document.getElementById("status").textContent=
